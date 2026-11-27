@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feliz cumpleaños, Maya Isabelle</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Parisienne&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tierno, íntimo, como una carta escrita a mano
+   IDEA: un sobre sellado que se abre en un álbum de recuerdos prensados con flores
+   PICTURE: corona de flores en acuarela alrededor del nombre; cada foto enmarcada en flores y que gira al tocarla
+   COLOUR and TYPE: rosa cerezo de fondo, ciruela profundo para el texto, dorado como acento; Parisienne + Lora
+   LAYOUT: portada con sobre, nombre con corona, tres tarjetas en fila (columna en móvil), cierre con poema */
+:root{color-scheme:light;--bg:#fbe3ea;--bg2:#f6cbd8;--ink:#4a1830;--soft:#7d3a5a;--gold:#c9973f;--card:#fffaf7;--rose:#e2577f}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(1200px 700px at 50% -10%,#fff3f6,transparent 60%),linear-gradient(180deg,var(--bg),var(--bg2));color:var(--ink);font:17px/1.6 Lora,Georgia,serif;overflow-x:clip;min-height:100vh}
+.script{font-family:Parisienne,cursive;font-weight:400}
+.band{padding:clamp(28px,5vw,72px) max(5vw,16px);position:relative}
+button{font:inherit;cursor:pointer}
+button:focus-visible,.card:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+
+/* Sobre */
+#sobre{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:linear-gradient(180deg,#f9d4df,#efb3c6);transition:opacity .9s,visibility .9s;padding:20px}
+#sobre.abierto{opacity:0;visibility:hidden}
+.env{position:relative;width:min(340px,86vw);aspect-ratio:3/2;background:#fff4f1;border-radius:10px;box-shadow:0 30px 60px -20px #8a2c5070;border:none;padding:0}
+.env::before{content:"";position:absolute;inset:0;border-radius:10px;background:linear-gradient(to top right,transparent 49.5%,#f3dad8 50%) left/50% 100% no-repeat,linear-gradient(to top left,transparent 49.5%,#f3dad8 50%) right/50% 100% no-repeat}
+.flap{position:absolute;left:0;right:0;top:0;height:62%;transform-origin:top;background:#fbe9e6;clip-path:polygon(0 0,100% 0,50% 100%);transition:transform .8s cubic-bezier(.6,0,.3,1);filter:drop-shadow(0 4px 4px #8a2c5025)}
+#sobre.abriendo .flap{transform:rotateX(180deg)}
+.sello{position:absolute;left:50%;top:62%;translate:-50% -50%;width:66px;height:66px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e86b8f,#a3234d);display:grid;place-items:center;color:#fff3f0;font:34px Parisienne,cursive;box-shadow:0 4px 10px #6b1a3a60,inset 0 -3px 6px #00000030;transition:transform .5s}
+#sobre.abriendo .sello{transform:scale(0)}
+.env-txt{text-align:center;margin-top:28px}
+.env-txt p{margin:0}
+.env-txt .para{font-size:clamp(30px,8vw,44px);color:var(--ink)}
+.env-txt .hint{color:var(--soft);font-style:italic;font-size:15px;animation:pulso 2s infinite}
+@keyframes pulso{50%{opacity:.45}}
+
+/* Portada */
+.hero{text-align:center;padding-top:clamp(40px,8vw,90px)}
+.corona{position:relative;width:min(560px,94vw);margin:0 auto;aspect-ratio:1/1;display:grid;place-items:center}
+.corona svg.ring{position:absolute;inset:0;width:100%;height:100%;animation:giro 80s linear infinite}
+@keyframes giro{to{rotate:360deg}}
+.corona h1{margin:0;line-height:1.05;position:relative}
+.corona h1 small{display:block;font:italic 400 clamp(16px,3.6vw,20px) Lora,serif;color:var(--soft);margin-bottom:6px}
+.corona h1 span{display:block;font-size:clamp(46px,11vw,78px);color:var(--ink);text-shadow:0 2px 0 #fff8}
+.corona h1 em{display:block;font:italic 400 clamp(15px,3.4vw,18px) Lora,serif;color:var(--gold);margin-top:10px}
+.bajar{display:inline-block;margin-top:8px;color:var(--soft);text-decoration:none;font-style:italic}
+
+/* Tarjetas */
+.titulo{text-align:center;margin:0 0 6px;font-size:clamp(36px,7vw,52px);font-weight:400;line-height:1.1}
+.sub{text-align:center;margin:0 auto 34px;color:var(--soft);max-width:40ch;font-style:italic}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(36px,4vw,56px);max-width:880px;margin:0 auto}
+.grid>.card:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:min(100%,calc(50% - 20px))}
+.card{position:relative;perspective:1400px;aspect-ratio:3/4;cursor:pointer;border-radius:18px;-webkit-tap-highlight-color:transparent}
+.inner{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.4,.2,.2,1)}
+.card.vuelta .inner{transform:rotateY(180deg)}
+.cara{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:18px;overflow:hidden;background:var(--card);box-shadow:0 22px 40px -18px #7a234880;border:6px solid #fff}
+.cara img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}
+.card:hover .cara img{transform:scale(1.04)}
+.cara.pix img{image-rendering:pixelated;object-fit:contain;background:#1d1830}
+.etiqueta{position:absolute;left:12px;right:12px;bottom:12px;background:#fffaf7e6;border-radius:12px;padding:8px 12px;font-size:14px;color:var(--soft);text-align:center;font-style:italic}
+.atras{transform:rotateY(180deg);padding:22px 20px;display:flex;flex-direction:column;justify-content:center;gap:12px;overflow:auto;background:linear-gradient(170deg,#fffaf7,#fde9ef)}
+.atras p{margin:0}
+.atras .msg{font-size:16px}
+.atras .poema{font-style:italic;color:var(--soft);font-size:15px;border-top:1px solid #e9b9c8;padding-top:12px;white-space:pre-line;line-height:1.55}
+.atras .num{font-family:Parisienne,cursive;font-size:30px;color:var(--rose);line-height:1}
+.atras .autor{display:block;margin-top:10px;font-style:normal;font-size:13px;color:var(--rose)}
+.deco{position:absolute;pointer-events:none;z-index:3;width:var(--s);height:var(--s);filter:drop-shadow(0 3px 3px #7a234830)}
+
+/* Cierre */
+.cierre{max-width:760px;margin:0 auto;text-align:center}
+.carta{background:var(--card);border-radius:20px;padding:clamp(24px,5vw,48px);box-shadow:0 26px 50px -24px #7a234880;position:relative}
+.carta p.m{font-size:clamp(17px,2.4vw,19px);margin:0 0 22px}
+.carta .poema{font-style:italic;color:var(--soft);white-space:pre-line;margin:0 0 24px}
+.firma{font-size:clamp(32px,6vw,44px);color:var(--rose);margin:0}
+.botones{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:28px}
+.btn{min-height:48px;padding:10px 22px;border-radius:999px;border:2px solid var(--ink);background:var(--ink);color:#fff3f6;font-size:16px}
+.btn.alt{background:transparent;color:var(--ink)}
+.btn:active{transform:scale(.97)}
+#musica{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));z-index:40;width:52px;height:52px;border-radius:50%;border:2px solid #fff;background:var(--rose);color:#fff;font-size:22px;box-shadow:0 8px 20px -6px #7a234890;display:none;place-items:center}
+#musica.on{display:grid}
+#musica.sonando{animation:latido 1.6s ease-in-out infinite}
+@keyframes latido{50%{transform:scale(1.08)}}
+footer{text-align:center;color:var(--soft);font-size:13px;padding:10px 16px 40px}
+
+/* Pétalos */
+.petalo{position:fixed;top:-30px;z-index:1;pointer-events:none;width:14px;height:11px;border-radius:12px 0 12px 0;background:var(--c,#f59ab5);opacity:.85;animation:caer var(--d,12s) linear infinite;animation-delay:var(--w,0s)}
+@keyframes caer{to{transform:translate(var(--x,60px),110vh) rotate(540deg)}}
+.chispa{position:fixed;z-index:60;pointer-events:none;width:12px;height:10px;border-radius:10px 0 10px 0;background:var(--c);animation:boom 1.3s ease-out forwards}
+.chispa.cor{width:auto;height:auto;background:none;color:var(--c);font-size:16px;line-height:1}
+@keyframes boom{0%{transform:translate(0,0) scale(.4) rotate(0)}100%{transform:translate(var(--x),var(--y)) scale(1) rotate(var(--r));opacity:0}}
+main{position:relative;z-index:2}
+
+@media(max-width:820px){.grid{grid-template-columns:minmax(0,420px);justify-content:center}.grid>.card:last-child:nth-child(odd){width:100%}}
+@media(prefers-reduced-motion:reduce){.petalo,.corona svg.ring,.env-txt .hint{animation:none}.petalo{display:none}.inner,.flap{transition-duration:.01s}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <radialGradient id="gp" cx="50%" cy="80%" r="80%"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="currentColor"/></radialGradient>
+    <symbol id="petal" viewBox="-10 -30 20 30"><path d="M0 0C-9-8-9-22 0-29C9-22 9-8 0 0Z"/></symbol>
+    <symbol id="flor" viewBox="-32 -32 64 64">
+      <g fill="currentColor" stroke="#ffffff90" stroke-width="1.2">
+        <use href="#petal" x="-10" y="-30" width="20" height="30"/>
+        <use href="#petal" x="-10" y="-30" width="20" height="30" transform="rotate(72)"/>
+        <use href="#petal" x="-10" y="-30" width="20" height="30" transform="rotate(144)"/>
+        <use href="#petal" x="-10" y="-30" width="20" height="30" transform="rotate(216)"/>
+        <use href="#petal" x="-10" y="-30" width="20" height="30" transform="rotate(288)"/>
+      </g>
+      <circle r="12" fill="#ffffff55"/><circle r="7" fill="#f2c35b"/><circle r="3.5" cx="-1.5" cy="-1.5" fill="#fbe39a"/>
+    </symbol>
+    <symbol id="marg" viewBox="-32 -32 64 64">
+      <g fill="#fff" stroke="#f0d6dc" stroke-width=".8">
+        <ellipse rx="4.5" ry="13" cy="-15"/><ellipse rx="4.5" ry="13" cy="-15" transform="rotate(30)"/><ellipse rx="4.5" ry="13" cy="-15" transform="rotate(60)"/><ellipse rx="4.5" ry="13" cy="-15" transform="rotate(90)"/><ellipse rx="4.5" ry="13" cy="-15" transform="rotate(120)"/><ellipse rx="4.5" ry="13" cy="-15" transform="rotate(150)"/><ellipse rx="4.5" ry="13" cy="-15" transform="rotate(180)"/><ellipse rx="4.5" ry="13" cy="-15" transform="rotate(210)"/><ellipse rx="4.5" ry="13" cy="-15" transform="rotate(240)"/><ellipse rx="4.5" ry="13" cy="-15" transform="rotate(270)"/><ellipse rx="4.5" ry="13" cy="-15" transform="rotate(300)"/><ellipse rx="4.5" ry="13" cy="-15" transform="rotate(330)"/>
+      </g>
+      <circle r="8" fill="#f0b83c"/><circle r="4" cx="-2" cy="-2" fill="#f8d97a"/>
+    </symbol>
+    <symbol id="hoja" viewBox="-12 -30 24 32"><path d="M0 0C-11-9-10-22 0-29C10-22 11-9 0 0Z" fill="#8fb46a"/><path d="M0-2V-26" stroke="#6d9450" stroke-width="1.4"/></symbol>
+    <symbol id="capullo" viewBox="-16 -16 32 32"><circle r="9" fill="currentColor"/><circle r="5" cx="-2" cy="-3" fill="#ffffff70"/></symbol>
+  </defs>
+</svg>
+
+<div id="sobre">
+  <div>
+    <button class="env" id="abrir" aria-label="Abrir la carta">
+      <span class="flap"></span>
+      <span class="sello">M</span>
+    </button>
+    <div class="env-txt">
+      <p class="para script">Para Maya Isabelle</p>
+      <p class="hint">Toca el sobre para abrirlo</p>
+    </div>
+  </div>
+</div>
+
+<audio id="cancion" src="cancion.mp3" loop preload="auto"></audio>
+<button id="musica" aria-label="Pausar la música">♪</button>
+
+<div id="lluvia" aria-hidden="true"></div>
+
+<main>
+  <section class="band hero">
+    <div class="corona">
+      <svg class="ring" id="ring" viewBox="0 0 500 500" aria-hidden="true"></svg>
+      <h1>
+        <small>Esto es para</small>
+        <span class="script">Maya Isabelle <b style="font:400 .6em Lora,serif;color:#fff;text-shadow:0 2px 8px #a3234d80;vertical-align:.25em">♥</b></span>
+        <em>¡Feliz cumpleaños!</em>
+      </h1>
+    </div>
+    <a class="bajar" href="#recuerdos">Desliza para ver tus sorpresas ↓</a>
+  </section>
+
+  <section class="band" id="recuerdos">
+    <p class="sub">Toca cada imagen: detrás guarda un pedacito de lo que siento y un poema.</p>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section class="band">
+    <div class="cierre">
+      <div class="carta" id="carta">
+        <h2 class="titulo script" style="margin-bottom:18px">Mi musa</h2>
+        <p class="m">No cabe duda de que eres una musa, cual pintor buscando en su retrato a un ser tan exuberante de pasión andante.</p>
+        <p class="poema">Pintor sin lienzo me volviste,
+buscando en ti el color exacto;
+de todo lo que el mundo viste,
+tú sigues siendo mi retrato.
+
+Hoy cumple años la alegría,
+hoy florece lo que amo:
+feliz cumpleaños, Maya mía,
+que el año entero te sepa a verano.</p>
+        <p class="firma script">Te adoro</p>
+      </div>
+      <div class="botones">
+        <button class="btn" id="melodia">♪ Tocar “Cumpleaños feliz”</button>
+        <button class="btn alt" id="flores">Lanzar flores</button>
+      </div>
+    </div>
+  </section>
+  <footer>Hecho con cariño para Maya Isabelle</footer>
+</main>
+
+<script>
+{
+const recuerdos=[
+  {img:'flor.jpg',pos:'50% 85%',alt:'Ilustración en acuarela con corona de flores',tag:'Toca la flor',
+   msg:'Eres una persona especial que simplemente arreglas y ayudas a quienes te quieren.',
+   poema:'Si la primavera tuviera nombre,\nlo escribiría con tu letra;\ncada flor que el viento esconde\nvuelve a abrir cuando te acercas.'},
+  {img:'oeste.jpg',alt:'Pareja en un paisaje de montaña',tag:'Toca el camino',
+   msg:'Una mujer que, a pesar de todo, siempre buscas la manera de pasar tiempo y disfrutarlo todo de ti.',
+   poema:'Por caminos de polvo y de monte,\ncontigo el tiempo no pesa;\neres refugio y horizonte,\nla calma que a la tormenta besa.'},
+  {img:'pixel.gif',alt:'Pareja animada en estilo pixel',tag:'Toca para jugar',pix:true,
+   msg:'En este día, Maya Isabelle, te quiero desear un feliz cumpleaños, porque te adoro demasiado y has sido la mujer que me ha cambiado y ha cambiado mi forma de actuar.',
+   poema:'Si la vida fuera un juego,\nyo elegiría tu equipo;\ncontigo pierdo el miedo\ny gano lo que no explico.'},
+  {img:'amantes.jpg',alt:'Carta de tarot de los amantes',tag:'Toca la carta',
+   msg:'Si la vida fuera un mazo de cartas, tú serías la que siempre quiero que me salga.',
+   poema:'De todas las cartas del destino\nla tuya es la que quiero sacar;\nte besaría la mano en silencio,\ncomo quien jura sin hablar.\nY aunque el mazo vuelva a barajarse\nuna y otra vez, sin final,\nen cada tirada de la vida\nte volvería a elegir igual.'},
+  {img:'especial.jpg',alt:'Ilustración de una chica con lazo rojo',tag:'Toca su sonrisa',
+   msg:'Eres especial hoy y siempre.',
+   poema:'Hay personas que llegan como el alba,\nsin hacer ruido, llenándolo todo;\ntú llegaste así, y desde entonces\nel mundo late de otro modo.\n\nTu risa ordena mis días,\ntu nombre calma mi prisa;\nsi el tiempo pudiera detenerse,\nlo haría justo en tu sonrisa.'},
+  {img:'luciernagas.jpg',alt:'Pareja abrazada en un bosque con luciérnagas',tag:'Toca las luciérnagas',
+   msg:'Si supieras cuán especial eres para mí, ya te hubieras empalagado.',
+   poema:'¿Qué es poesía?, dices mientras clavas\nen mi pupila tu pupila azul.\n¿Qué es poesía? ¿Y tú me lo preguntas?\nPoesía… eres tú.',autor:'Gustavo Adolfo Bécquer, Rima XXI'}
+];
+const colores=['#f28bab','#e2577f','#f7b3c7','#c98bd9','#f4a261','#ffd1dc'];
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fl=(t,s,col,x,y,r)=>`<svg class="deco" style="--s:${s}px;${x};${y};color:${col};rotate:${r}deg" viewBox="0 0 64 64"><use href="#${t}" width="64" height="64"/></svg>`;
+const decos=[
+  [['flor',58,'#f28bab','left:-22px','top:-22px',10],['marg',44,'','left:24px','top:-24px',-15],['hoja',34,'','left:-26px','top:30px',-60],['capullo',22,'#e2577f','left:66px','top:-14px',0],['flor',46,'#f7b3c7','right:-20px','bottom:-18px',30],['hoja',30,'','right:24px','bottom:-24px',160]],
+  [['marg',56,'','right:-22px','top:-22px',0],['flor',40,'#e2577f','right:28px','top:-22px',20],['hoja',32,'','right:-26px','top:30px',60],['flor',50,'#c98bd9','left:-22px','bottom:-20px',-10],['capullo',20,'#f28bab','left:30px','bottom:-14px',0],['hoja',30,'','left:-24px','bottom:30px',-120]],
+  [['flor',54,'#f4a261','left:-20px','top:-20px',0],['hoja',32,'','left:30px','top:-26px',30],['marg',46,'','right:-20px','bottom:-20px',15],['flor',38,'#f28bab','right:30px','bottom:-20px',-20],['capullo',22,'#c98bd9','right:-14px','top:40px',0],['hoja',30,'','right:-22px','bottom:44px',120]],
+  [['flor',56,'#e2577f','right:-22px','top:-22px',0],['marg',40,'','right:30px','top:-22px',20],['hoja',32,'','right:-26px','top:34px',60],['flor',48,'#f7b3c7','left:-20px','bottom:-20px',-10],['capullo',22,'#f28bab','left:32px','bottom:-14px',0],['hoja',30,'','left:-24px','bottom:34px',-120]],
+  [['flor',50,'#c98bd9','left:-20px','top:-20px',0],['marg',40,'','left:30px','top:-22px',-20],['hoja',30,'','left:-24px','top:34px',-60],['flor',46,'#f28bab','right:-20px','bottom:-20px',20],['capullo',20,'#e2577f','right:34px','bottom:-12px',0],['hoja',30,'','right:-24px','bottom:34px',120]],
+  [['marg',52,'','left:-20px','top:-20px',0],['hoja',32,'','left:30px','top:-26px',30],['marg',46,'','right:-20px','bottom:-20px',15],['flor',38,'#f28bab','right:30px','bottom:-20px',-20],['capullo',22,'#c98bd9','right:-14px','top:40px',0],['hoja',30,'','right:-22px','bottom:44px',120]]
+];
+const grid=document.getElementById('grid');
+grid.innerHTML=recuerdos.map((r,i)=>`
+  <div class="card" tabindex="0" role="button" aria-pressed="false" aria-label="Recuerdo ${i+1}: toca para darle la vuelta">
+    ${decos[i].map(d=>fl(...d)).join('')}
+    <div class="inner">
+      <div class="cara${r.pix?' pix':''}"><img style="object-position:${r.pos||'center'}" src="${r.img}" alt="${esc(r.alt)}" loading="lazy"><div class="etiqueta">${esc(r.tag)}</div></div>
+      <div class="cara atras">
+        <p class="num">${['Uno','Dos','Tres','Cuatro','Cinco','Seis'][i]}</p>
+        <p class="msg">${esc(r.msg)}</p>
+        <p class="poema">${esc(r.poema)}${r.autor?`<span class="autor">— ${esc(r.autor)}</span>`:''}</p>
+      </div>
+    </div>
+  </div>`).join('');
+
+function estallido(x,y,n=26){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)n=8;
+  for(let i=0;i<n;i++){
+    const e=document.createElement('span');
+    const cor=Math.random()<.3;
+    e.className='chispa'+(cor?' cor':'');
+    if(cor)e.textContent='♥';
+    const a=Math.random()*Math.PI*2,d=60+Math.random()*130;
+    e.style.cssText=`left:${x}px;top:${y}px;--c:${colores[i%colores.length]};--x:${Math.cos(a)*d}px;--y:${Math.sin(a)*d+40}px;--r:${Math.random()*540}deg`;
+    document.body.appendChild(e);
+    setTimeout(()=>e.remove(),1400);
+  }
+}
+function girar(c,ev){
+  c.classList.toggle('vuelta');
+  c.setAttribute('aria-pressed',c.classList.contains('vuelta'));
+  const b=c.getBoundingClientRect();
+  estallido(ev&&ev.clientX?ev.clientX:b.left+b.width/2,ev&&ev.clientY?ev.clientY:b.top+b.height/2);
+}
+grid.querySelectorAll('.card').forEach(c=>{
+  c.addEventListener('click',ev=>girar(c,ev));
+  c.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();girar(c)}});
+});
+
+/* Corona de flores */
+const ring=document.getElementById('ring');
+let s='';const N=26;
+for(let i=0;i<N;i++){
+  const a=i/N*Math.PI*2,R=200+(i%2?10:-6);
+  const x=250+Math.cos(a)*R,y=250+Math.sin(a)*R,rot=a*180/Math.PI+90;
+  s+=`<use href="#hoja" x="${x-14}" y="${y-28}" width="28" height="36" transform="rotate(${rot+40} ${x} ${y})"/>`;
+}
+for(let i=0;i<N;i++){
+  const a=(i+.5)/N*Math.PI*2,R=200+(i%3-1)*8;
+  const x=250+Math.cos(a)*R,y=250+Math.sin(a)*R;
+  const t=i%3===1?'marg':i%5===0?'capullo':'flor';
+  const z=t==='capullo'?22:t==='marg'?40:30+(i%4)*5;
+  s+=`<use href="#${t}" x="${x-z/2}" y="${y-z/2}" width="${z}" height="${z}" style="color:${colores[i%colores.length]}"/>`;
+}
+ring.innerHTML=s;
+
+/* Lluvia de pétalos */
+const lluvia=document.getElementById('lluvia');
+function petalos(n,once){
+  for(let i=0;i<n;i++){
+    const p=document.createElement('span');p.className='petalo';
+    p.style.cssText=`left:${Math.random()*100}vw;--c:${colores[i%colores.length]};--d:${once?4+Math.random()*3:10+Math.random()*10}s;--w:${once?Math.random()*1.5:-Math.random()*15}s;--x:${(Math.random()-.3)*180}px`;
+    if(once){p.style.animationIterationCount='1';setTimeout(()=>p.remove(),9000)}
+    lluvia.appendChild(p);
+  }
+}
+petalos(16,false);
+
+/* Abrir sobre */
+const sobre=document.getElementById('sobre');
+document.getElementById('abrir').addEventListener('click',ev=>{
+  sobre.classList.add('abriendo');
+  estallido(ev.clientX||innerWidth/2,ev.clientY||innerHeight/2,40);
+  setTimeout(()=>sobre.classList.add('abierto'),750);
+  tocar();
+});
+
+/* Canción de fondo */
+const cancion=document.getElementById('cancion'),bMus=document.getElementById('musica');
+cancion.volume=.6;
+function pintar(){const on=!cancion.paused;bMus.classList.add('on');bMus.classList.toggle('sonando',on);bMus.textContent=on?'♪':'▶';bMus.setAttribute('aria-label',on?'Pausar la música':'Reproducir la música')}
+function tocar(){try{const p=cancion.play();if(p)p.then(pintar,pintar);else pintar()}catch(e){pintar()}}
+cancion.addEventListener('play',pintar);cancion.addEventListener('pause',pintar);
+bMus.addEventListener('click',()=>{cancion.paused?tocar():cancion.pause()});
+
+document.getElementById('flores').addEventListener('click',ev=>{
+  petalos(50,true);
+  estallido(ev.clientX,ev.clientY,30);
+});
+
+/* Melodía */
+let sonando=false;
+document.getElementById('melodia').addEventListener('click',ev=>{
+  if(sonando)return;
+  let ctx;try{ctx=new (window.AudioContext||window.webkitAudioContext)()}catch(e){return}
+  sonando=true;
+  const volAntes=cancion.volume;cancion.volume=.12;
+  const G=392,A=440,B=494,C=523,D=587,E=659,F=698,G5=784;
+  const notas=[[G,.75],[G,.25],[A,1],[G,1],[C,1],[B,2],[G,.75],[G,.25],[A,1],[G,1],[D,1],[C,2],[G,.75],[G,.25],[G5,1],[E,1],[C,1],[B,1],[A,2],[F,.75],[F,.25],[E,1],[C,1],[D,1],[C,2.5]];
+  let t=ctx.currentTime+.05;const beat=.42;
+  notas.forEach(([f,d])=>{
+    const o=ctx.createOscillator(),g=ctx.createGain();
+    o.type='triangle';o.frequency.value=f;
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.22,t+.03);g.gain.exponentialRampToValueAtTime(.001,t+d*beat);
+    o.connect(g).connect(ctx.destination);o.start(t);o.stop(t+d*beat+.05);
+    t+=d*beat;
+  });
+  estallido(ev.clientX,ev.clientY,20);
+  setTimeout(()=>{sonando=false;ctx.close();cancion.volume=volAntes},(t-ctx.currentTime)*1000+300);
+});
+}
+</script>
+</body>
+</html>
